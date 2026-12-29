@@ -1,0 +1,57 @@
+:root{--black:#07080a;--graphite:#15171a;--silver:#c5c9cd;--titan:#7d8288;--white:#f1eee8;--gold:#c8ae7d;--x:clamp(20px,5.5vw,88px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--black);color:var(--white);font:300 18px/1.65 Archivo,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-stretch:125%;font-weight:600;line-height:1;letter-spacing:-.025em}
+h1{font-size:clamp(36px,7.6vw,128px);text-transform:uppercase}
+h2{font-size:clamp(34px,5.4vw,86px)}
+h3{font-size:clamp(24px,3vw,44px)}
+.skip{position:fixed;top:-60px;left:8px;z-index:30;background:var(--white);color:#000;padding:8px}.skip:focus{top:8px}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--x);transition:background .4s}
+header.solid{background:#07080aee}
+.brand{font-stretch:125%;font-weight:700}
+nav{display:flex;gap:34px;font-size:14px}
+nav a{border-bottom:1px solid transparent;transition:border-color .3s}nav a:hover{border-color:var(--gold)}
+.menu{display:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+section{position:relative;scroll-margin-top:60px}
+.pad{padding:clamp(80px,11vw,170px) var(--x)}
+.photo{overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#2b3037,#07080a 70%)}
+.photo img{width:100%;height:118%;margin-top:-6%;object-fit:cover;display:block}
+.photo.bg{position:absolute;inset:0}
+.hero,.drive,.contact{min-height:100svh;display:flex;align-items:flex-end;padding:120px var(--x) 9vh;overflow:hidden}
+.hero>div:last-child,.drive>div:last-child,.contact>div:last-child{position:relative;width:100%}
+.hero .bg:after,.drive .bg:after,.contact .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#07080a88,#07080a22 40%,#07080af2)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}.mask span{display:block}
+.heroCopy p{max-width:540px;margin-top:24px;color:var(--silver)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{border:1px solid var(--white);background:var(--white);color:var(--black);padding:13px 28px;font-size:15px;font-weight:500;overflow-wrap:anywhere;transition:.35s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.ghost{background:transparent;color:var(--white);border-color:#fff6}
+.light{background:var(--white);color:var(--black)}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center;padding:clamp(80px,11vw,170px) var(--x)}
+.about>div:first-child{grid-column:1/-1;max-width:1100px}
+.tall{height:clamp(380px,70vh,760px)}
+.lead{font-size:clamp(22px,2.3vw,32px);line-height:1.4;margin-bottom:24px}
+.launch{padding:var(--x);min-height:100svh}
+.stage{height:62svh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#ffffff14,#0000 55%),#0004;border-top:1px solid #c8ae7d66}
+.stage span{font-stretch:125%;font-weight:800;font-size:clamp(34px,10vw,170px);text-align:center;text-transform:uppercase;line-height:.95;background:linear-gradient(#fff,#777d84 55%,#d9dde1);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform 1s}
+.stage img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.stage:hover>*{transform:scale(1.04)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:36px}
+.line{color:var(--gold);font-size:22px;margin-top:12px}
+.muted{color:var(--titan);margin-top:12px}
+.drive h2{max-width:900px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:38px 0;border-top:1px solid #7d828855}
+.pad h2{margin-bottom:56px}
+.big{font-size:clamp(36px,7vw,120px);text-transform:uppercase;overflow-wrap:break-word}
+footer{display:flex;justify-content:space-between;padding:28px var(--x);color:var(--titan);font-size:14px}
+@media(max-width:760px){
+ .menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#07080a;padding:8px var(--x) 24px;font-size:24px}
+ nav.open{display:flex}nav a{padding:10px 0}
+ .about,.info,.row{grid-template-columns:1fr}
+ .row{gap:10px}
+}
